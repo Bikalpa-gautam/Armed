@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armed · DTAC exam trainer</title>
+<meta name="description" content="200 multiple-choice questions for the ETH–ICRC course Digital Technologies and Armed Conflict, with explanations and related-fact tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" id="home" aria-label="Back to start">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="3" width="8" height="26" rx="1.5"/><rect x="3" y="12" width="26" height="8" rx="1.5"/></svg>
+      <span>Armed</span>
+    </a>
+    <div class="top-stats" id="topStats"></div>
+  </div>
+</header>
+
+<main>
+<!-- START SCREEN -->
+<section id="start" class="screen">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1>Digital Technologies and Armed Conflict</h1>
+        <p class="lead"><span id="qTotal">200</span> exam-style questions from the ETH–ICRC course. Every answer comes with an explanation and a table of the related facts, so a wrong answer teaches you the whole group: GC I to IV, the four principles, the three DPH criteria and so on.</p>
+      </div>
+      <div class="hero-board" aria-hidden="true">
+        <div class="ring"><span id="ringPct">0%</span><small>mastered</small></div>
+        <div class="mini" id="heroMini"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap setup">
+    <div class="block">
+      <h2>Chapters</h2>
+      <div class="chips" id="chapChips"></div>
+    </div>
+    <div class="grid2">
+      <div class="block">
+        <h2>Questions</h2>
+        <div class="seg" id="srcSeg">
+          <button data-v="all" class="on">All questions</button>
+          <button data-v="real">Real course quizzes</button>
+          <button data-v="practice">Practice</button>
+          <button data-v="wrong">My mistakes</button>
+          <button data-v="new">Not seen yet</button>
+        </div>
+      </div>
+      <div class="block">
+        <h2>Mode</h2>
+        <div class="seg" id="modeSeg">
+          <button data-v="learn" class="on">Learn: feedback after each answer</button>
+          <button data-v="exam">Exam: timed, results at the end</button>
+        </div>
+        <div class="count-row">
+          <label for="count">Number of questions</label>
+          <select id="count"><option value="20">20</option><option value="40" selected>40</option><option value="60">60</option><option value="100">100</option><option value="999">All matching</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="go-row">
+      <p id="poolInfo" class="muted"></p>
+      <button class="btn primary" id="startBtn">Start</button>
+    </div>
+    <p class="muted small">Keys: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer, <kbd>Enter</kbd> for next. Progress is saved in this browser.</p>
+  </div>
+</section>
+
+<!-- QUIZ SCREEN -->
+<section id="quiz" class="screen" hidden>
+  <div class="wrap">
+    <div class="qbar">
+      <div class="qbar-l"><span id="qPos"></span><span class="sep">·</span><span id="qScore"></span></div>
+      <div class="qbar-r"><span id="timer" hidden></span><button class="btn ghost small" id="quitBtn">End</button></div>
+    </div>
+    <div class="progress"><i id="prog"></i></div>
+
+    <article class="qcard" id="qcard">
+      <div class="qmeta"><span class="tag" id="qChap"></span><span class="tag src" id="qSrc"></span></div>
+      <h2 class="qtext" id="qText"></h2>
+      <div class="opts" id="opts"></div>
+      <div class="feedback" id="fb" hidden>
+        <p class="verdict" id="verdict"></p>
+        <p class="expl" id="expl"></p>
+        <div class="related" id="related"></div>
+      </div>
+      <div class="qnav">
+        <button class="btn ghost" id="prevBtn">Previous</button>
+        <button class="btn primary" id="nextBtn" disabled>Next</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- RESULT SCREEN -->
+<section id="result" class="screen" hidden>
+  <div class="wrap">
+    <div class="res-head">
+      <div class="res-score"><span id="resPct"></span><small id="resRaw"></small></div>
+      <div>
+        <h2 id="resTitle"></h2>
+        <p class="muted" id="resSub"></p>
+        <div class="btn-row">
+          <button class="btn primary" id="retryWrong">Retry the wrong ones</button>
+          <button class="btn ghost" id="backStart">New session</button>
+        </div>
+      </div>
+    </div>
+    <h3>By chapter</h3>
+    <div class="bars" id="resBars"></div>
+    <h3 id="revTitle">Review</h3>
+    <div id="review"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Built for personal exam revision from the lecture notes, slides and quizzes of <em>Digital Technologies and Armed Conflict</em> (ETH Zürich and ICRC, HS 2026). Questions marked "Week" or "Kahoot" come from the course quizzes; "Practice" questions were written from the notes and slides.</div>
+</footer>
+
+<script src="data/cards.js"></script>
+<script src="data/q1-3.js"></script>
+<script src="data/q4-5.js"></script>
+<script src="data/q6-10.js"></script>
+<script src="data/q6-8real.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
