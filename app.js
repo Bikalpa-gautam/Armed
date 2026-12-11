@@ -1,7 +1,8 @@
 {
 const QB = window.QB, CARDS = window.CARDS;
-const CH = {1:"ICRC and humanitarian action",2:"The double face of technology",3:"Dual use I: policy",4:"International humanitarian law",5:"Dual use II: technology",6:"Cyber operations",7:"AI and decision support",8:"Hybrid warfare",9:"Cognitive warfare",10:"Tech companies"};
-const SRC = {W1:"Week 1 quiz",W2:"Week 2 quiz",W3:"Week 3 quiz",W4:"Week 4 quiz",W5:"Week 5 quiz",W6:"Week 6 quiz",W7:"Week 7 quiz",W8:"Week 8 quiz",K:"IHL Kahoot",P:"Practice"};
+const CH = {1:"ICRC and humanitarian action",2:"The double face of technology",3:"Dual use I: policy",4:"International humanitarian law",5:"Dual use II: technology",6:"Cyber operations",7:"AI and decision support",8:"Hybrid warfare",9:"Cognitive warfare",10:"Tech companies",11:"A look ahead"};
+const NCH = Object.keys(CH).length;
+const SRC = {W1:"Week 1 quiz",W2:"Week 2 quiz",W3:"Week 3 quiz",W4:"Week 4 quiz",W5:"Week 5 quiz",W6:"Week 6 quiz",W7:"Week 7 quiz",W8:"Week 8 quiz",W9:"Week 9 quiz",W10:"Week 10 quiz",W11:"Week 11 quiz",K:"IHL Kahoot",L:"Last year's quiz",P:"Practice"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -71,8 +72,8 @@ function counts() {
 }
 function renderChips() {
   const c = counts();
-  $("#chapChips").innerHTML = `<button class="chip ${selCh.size === 10 ? "on" : ""}" data-ch="all"><span class="n">All chapters</span><span class="c">${QB.length}</span></button>` +
-    Object.keys(CH).map(k => `<button class="chip ${selCh.has(+k) && selCh.size < 10 ? "on" : ""}" data-ch="${k}"><span class="n">${k} · ${esc(CH[k])}</span><span class="c">${c[k]}</span></button>`).join("");
+  $("#chapChips").innerHTML = `<button class="chip ${selCh.size === NCH ? "on" : ""}" data-ch="all"><span class="n">All chapters</span><span class="c">${QB.length}</span></button>` +
+    Object.keys(CH).map(k => `<button class="chip ${selCh.has(+k) && selCh.size < NCH ? "on" : ""}" data-ch="${k}"><span class="n">${k} · ${esc(CH[k])}</span><span class="c">${c[k]}</span></button>`).join("");
 }
 function pool() {
   return QB.filter(q => selCh.has(q.ch)).filter(q => {
@@ -102,7 +103,7 @@ $("#chapChips").addEventListener("click", e => {
   if (v === "all") selCh = new Set(Object.keys(CH).map(Number));
   else {
     const k = +v;
-    if (selCh.size === 10) selCh = new Set([k]);
+    if (selCh.size === NCH) selCh = new Set([k]);
     else if (selCh.has(k)) { selCh.delete(k); if (!selCh.size) selCh = new Set(Object.keys(CH).map(Number)); }
     else selCh.add(k);
   }

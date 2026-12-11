@@ -2,7 +2,7 @@
 
 A multiple-choice trainer for the ETH Zürich and ICRC course **Digital Technologies and Armed Conflict** (HS 2026).
 
-- 218 questions across Chapters 1 to 10: every question from the Week 1–8 Moodle quizzes and the IHL Kahoot, plus practice questions written from the lecture notes and slides.
+- 305 questions across Chapters 1 to 11: every question from the Week 1–11 Moodle quizzes and the IHL Kahoot, the HS 2025 quiz questions that were not repeated this year, and practice questions written from the lecture notes and slides.
 - Learn mode gives feedback after each answer: the explanation and a table of related facts, with the correct row and your wrong pick highlighted (for example GC I to IV side by side).
 - Exam mode is timed (1.5 minutes per question) and shows results and a full review at the end.
 - Filter by chapter, by real course questions or practice questions, by your past mistakes or by questions you have not seen yet.
